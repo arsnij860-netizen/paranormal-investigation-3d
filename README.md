@@ -1,31 +1,26 @@
 # Паранормальное расследование 3D
 
-Unity 2022.3 LTS — Android, горизонтальный экран, вид от первого лица.
+## Godot port (branch godot-port)
+This branch adds an early Godot 4 prototype while preserving the original Unity project files.
 
-## Что уже добавлено
-- Генератор первой миссии «Заброшенный дом»: комнаты, коридоры, мебель, освещение и NavMesh.
-- Игрок с CharacterController, фонарём и инвентарём на 3 слота.
-- Сенсорное управление: кнопки движения, область осмотра, взаимодействие и фонарь.
-- Подбираемые предметы: EMF-детектор, UV-фонарик, блокнот и ключ.
-- Призрак с патрулированием, обнаружением игрока, преследованием, расследованием шума и восстановлением, если он застрял.
-- Интерактивный блокнот: отметка 7 видов улик и список подходящих типов призраков по отмеченным доказательствам.
-- GitHub Actions для Android APK.
+Included so far:
+- First-person 3D test scene, keyboard movement and mouse look.
+- Flashlight and ray-based interaction hook.
+- Random ghost case selection.
+- Basic ghost patrol/chase prototype.
+- Evidence notebook data model.
+- ENet host/join foundation for up to four peers.
 
-## Открыть сцену
-1. Откройте репозиторий в Unity Hub с Unity 2022.3 LTS и Android Build Support.
-2. В меню Unity выберите **Paranormal → Generate Playable House Demo**.
-3. Откройте `Assets/Scenes/AbandonedHouse.unity` и нажмите Play.
-4. Для Android выберите Android в Build Settings.
+This is not yet a complete game and no Android APK has been built or verified. The Godot version still needs a proper house map, mobile touch controls, full notebook UI, working evidence devices, synchronized multiplayer gameplay, Android export configuration and testing.
 
-Сцена также генерируется перед сборкой через GitHub Actions.
+Open the Godot project with Godot 4.x by importing this folder and running Scenes/Main.tscn.
 
-## APK через GitHub Actions
-В Settings → Secrets and variables → Actions добавьте секреты Unity:
-- `UNITY_LICENSE` — содержимое файла лицензии Unity Personal;
-- `UNITY_EMAIL` — почта Unity;
-- `UNITY_PASSWORD` — пароль Unity.
+## Original Unity version
+The Unity project remains in this branch too; it has not been deleted. The stable original Unity development line is the main branch.
 
-После успешной сборки APK появится в Actions → Artifacts.
+The Unity prototype previously included a generated abandoned-house scene, first-person controller, flashlight, pickups, mobile HUD, ghost patrol/chase, and evidence notebook. Its Android workflow requires a Unity license configured in GitHub Actions.
 
-## Важно
-Это первая игровая сборка-прототип, а не законченная игра. Сетевой кооператив, полноценные модели оборудования и призрака, звуковая система, журнал улик, задачи миссии и меню ещё нужно расширить и протестировать.
+## Project direction
+Target platform: Android, landscape orientation, first-person 3D paranormal investigation. Planned gameplay: random ghost type and clues per mission, evidence equipment, a notebook for identifying the ghost, and online co-op.
+
+The co-op architecture is started with ENet, but host/join alone is not finished multiplayer. Player movement, ghost authority, clue state, doors and item ownership still need network synchronization and testing.
