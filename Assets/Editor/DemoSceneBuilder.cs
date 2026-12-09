@@ -47,8 +47,8 @@ namespace Paranormal.Editor {
    EditorSceneManager.SaveScene(scene,Path);EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Path,true)};AssetDatabase.SaveAssets();
    Debug.Log("Generated playable mission: "+Path);
   }
-  static void SegmentsX(string n,float x,float z,Material m){Cube(n+" left",new Vector3(x-2.2f,1.5f,z),new Vector3(6.6f,3f,.18f),m);Cube(n+" right",new Vector3(x+2.2f,1.5f,z),new Vector3(6.6f,3f,.18f),m);}
-  static void SegmentsZ(string n,float x,float z,Material m){Cube(n+" left",new Vector3(x,1.5f,z-2.4f),new Vector3(.18f,3f,6f),m);Cube(n+" right",new Vector3(x,1.5f,z+2.4f),new Vector3(.18f,3f,6f),m);}
+  static void SegmentsX(string n,float x,float z,Material m){Cube(n+" left",new Vector3(x-3f,1.5f,z),new Vector3(5.2f,3f,.18f),m);Cube(n+" right",new Vector3(x+3f,1.5f,z),new Vector3(5.2f,3f,.18f),m);}
+  static void SegmentsZ(string n,float x,float z,Material m){Cube(n+" left",new Vector3(x,1.5f,z-2.8f),new Vector3(.18f,3f,5.4f),m);Cube(n+" right",new Vector3(x,1.5f,z+2.8f),new Vector3(.18f,3f,5.4f),m);}
   static void Pickup(string n,Vector3 p,Material m){var o=Cube(n,p,new Vector3(.35f,.12f,.22f),m);o.AddComponent<Interactable>().Configure(n,true);}
   static GameObject Cube(string n,Vector3 p,Vector3 s,Material m){var o=GameObject.CreatePrimitive(PrimitiveType.Cube);o.name=n;o.transform.position=p;o.transform.localScale=s;o.GetComponent<Renderer>().sharedMaterial=m;return o;}
   static Material Mat(Color c){var m=new Material(Shader.Find("Standard"));m.color=c;return m;}
