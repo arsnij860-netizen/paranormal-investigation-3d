@@ -1,0 +1,40 @@
+name: Build Godot Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [godot-port]
+    paths:
+      - '**'
+      - '.github/workflows/build-godot-android.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3.0
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify project and import resources
+        run: |
+          godot --version
+          mkdir -p build
+          godot --headless --editor --path . --quit
+
+      - name: Export Android APK
+        run: |
+          godot --headless --path . --export-debug "Android" build/ParanormalInvestigation3D.apk
+          test -s build/ParanormalInvestigation3D.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ParanormalInvestigation3D-Android
+          path: build/ParanormalInvestigation3D.apk
+          if-no-files-found: error
+          retention-days: 14
