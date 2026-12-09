@@ -7,25 +7,25 @@ public class NotebookUI : MonoBehaviour
     public static void Create(Transform canvas, GhostEvidenceJournal journal)
     {
         font=Resources.GetBuiltinResource<Font>("Arial.ttf");
-        var open=MakeButton(canvas,"БЛОКНОТ",new Vector2(-165,390),new Vector2(220,90),true);
+        var open=MakeButton(canvas,"БЛОКНОТ",new Vector2(-150,-125),new Vector2(220,90),true);
         GameObject panel=MakePanel(canvas);
         open.onClick.AddListener(()=>panel.SetActive(!panel.activeSelf));
         var title=MakeText(panel.transform,"БЛОКНОТ ИССЛЕДОВАТЕЛЯ",30,new Vector2(0,-38),new Vector2(650,55),TextAnchor.MiddleCenter);
         title.fontStyle=FontStyle.Bold;
         MakeText(panel.transform,"Отмечайте только подтверждённые улики",19,new Vector2(0,-83),new Vector2(650,40),TextAnchor.MiddleCenter);
         var evidenceRoot=new GameObject("Evidence list",typeof(RectTransform)); evidenceRoot.transform.SetParent(panel.transform,false);
-        var rootRect=evidenceRoot.GetComponent<RectTransform>();rootRect.anchorMin=new Vector2(0,1);rootRect.anchorMax=new Vector2(0,1);rootRect.pivot=new Vector2(0,1);rootRect.anchoredPosition=new Vector2(45,-135);rootRect.sizeDelta=new Vector2(610,330);
+        var rootRect=evidenceRoot.GetComponent<RectTransform>();rootRect.anchorMin=new Vector2(0,1);rootRect.anchorMax=new Vector2(0,1);rootRect.pivot=new Vector2(0,1);rootRect.anchoredPosition=new Vector2(45,-135);rootRect.sizeDelta=new Vector2(610,310);
         for(int n=0;n<GhostEvidenceJournal.EvidenceNames.Length;n++)
         {
             int index=n;
             var toggle=MakeToggle(evidenceRoot.transform,GhostEvidenceJournal.EvidenceNames[n],new Vector2(0,-n*44),journal.IsMarked((GhostEvidenceJournal.Evidence)n));
             toggle.onValueChanged.AddListener(value=>journal.SetMarked((GhostEvidenceJournal.Evidence)index,value));
         }
-        var result=MakeText(panel.transform,"Отметьте найденные улики.",19,new Vector2(0,-535),new Vector2(650,210),TextAnchor.UpperLeft);
+        var result=MakeText(panel.transform,"Отметьте найденные улики.",19,new Vector2(0,-485),new Vector2(650,170),TextAnchor.UpperLeft);
         result.alignment=TextAnchor.UpperLeft;
         journal.Changed+=()=>result.text=journal.GetPossibleGhosts();
         result.text=journal.GetPossibleGhosts();
-        MakeButton(panel.transform,"ЗАКРЫТЬ",new Vector2(0,-690),new Vector2(220,70),false).onClick.AddListener(()=>panel.SetActive(false));
+        MakeButton(panel.transform,"ЗАКРЫТЬ",new Vector2(0,38),new Vector2(220,70),false).onClick.AddListener(()=>panel.SetActive(false));
         panel.SetActive(false);
     }
     static GameObject MakePanel(Transform parent)
