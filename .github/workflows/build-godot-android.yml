@@ -3,10 +3,8 @@ name: Build Godot Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [godot-port]
-    paths:
-      - '**'
-      - '.github/workflows/build-godot-android.yml'
+    branches:
+      - godot-port
 
 permissions:
   contents: read
@@ -25,6 +23,7 @@ jobs:
           mkdir -p ~/.local/share/godot/export_templates
           mkdir -p ~/.config
           if [ -d /root/.config/godot ]; then
+            mkdir -p ~/.config/godot
             cp -a /root/.config/godot/. ~/.config/godot/
           fi
           if [ -d /root/.local/share/godot/export_templates/4.3.stable ]; then
