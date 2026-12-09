@@ -31,7 +31,7 @@ namespace Paranormal.Editor {
    var player=new GameObject("Player");player.transform.position=new Vector3(0,.15f,-6.2f);
    var cc=player.AddComponent<CharacterController>();cc.height=1.8f;cc.radius=.32f;cc.center=new Vector3(0,.9f,0);
    var cam=new GameObject("Player Camera").AddComponent<Camera>();cam.tag="MainCamera";cam.transform.SetParent(player.transform);cam.transform.localPosition=new Vector3(0,1.58f,0);
-   player.AddComponent<PlayerController>();player.AddComponent<Inventory>();var inter=player.AddComponent<PlayerInteractor>();
+   player.AddComponent<PlayerController>();player.AddComponent<Inventory>();var journal=player.AddComponent<GhostEvidenceJournal>();var inter=player.AddComponent<PlayerInteractor>();
    var so=new SerializedObject(inter);so.FindProperty("viewCamera").objectReferenceValue=cam;so.ApplyModifiedProperties();
    var flashlight=cam.gameObject.AddComponent<Light>();flashlight.type=LightType.Spot;flashlight.range=16;flashlight.intensity=2.1f;flashlight.spotAngle=58;
    Pickup("EMF reader",new Vector3(-8.2f,.8f,5.1f),wood);Pickup("UV flashlight",new Vector3(-6.8f,.8f,5.1f),wood);
@@ -56,7 +56,7 @@ namespace Paranormal.Editor {
   static void BuildHud(PlayerController p,PlayerInteractor i,Light f){
    var es=new GameObject("EventSystem");es.AddComponent<EventSystem>();es.AddComponent<StandaloneInputModule>();
    var go=new GameObject("Mobile HUD",typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));var c=go.GetComponent<Canvas>();c.renderMode=RenderMode.ScreenSpaceOverlay;
-   var scaler=go.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1920,1080);
+   var scaler=go.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1920,1080);NotebookUI.Create(c.transform,p.GetComponent<GhostEvidenceJournal>());
    var look=new GameObject("Look Area",typeof(RectTransform),typeof(Image),typeof(MobileLookArea));look.transform.SetParent(c.transform,false);
    var rt=look.GetComponent<RectTransform>();rt.anchorMin=new Vector2(.4f,.05f);rt.anchorMax=new Vector2(.97f,.95f);rt.offsetMin=rt.offsetMax=Vector2.zero;
    var im=look.GetComponent<Image>();im.color=new Color(1,1,1,.01f);look.GetComponent<MobileLookArea>().Setup(p);look.transform.SetAsFirstSibling();
