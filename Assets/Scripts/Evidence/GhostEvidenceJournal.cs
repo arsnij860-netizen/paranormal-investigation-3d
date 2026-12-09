@@ -18,6 +18,7 @@ public class GhostEvidenceJournal : MonoBehaviour
         public GhostProfile(string name, params Evidence[] evidence) { Name=name; Evidence=evidence; }
     }
 
+    // Each profile has its own three clues. A fresh case is selected on every game launch.
     static readonly GhostProfile[] Profiles =
     {
         new GhostProfile("Дух", Evidence.SpiritBox, Evidence.GhostWriting, Evidence.EMFLevel5),
@@ -34,19 +35,45 @@ public class GhostEvidenceJournal : MonoBehaviour
         new GhostProfile("Ёкай", Evidence.SpiritBox, Evidence.GhostOrbs, Evidence.DOTS)
     };
 
+    const string LastCaseKey = "Paranormal.LastGhostProfile";
     readonly HashSet<Evidence> marked = new HashSet<Evidence>();
+    GhostProfile currentProfile;
     public event Action Changed;
+
     public static readonly string[] EvidenceNames =
     {
         "ЭМП — уровень 5", "Минусовая температура", "Ультрафиолет",
         "Призрачные сферы", "Радиоприёмник", "Призрачное письмо", "Проекция DOTS"
     };
+
+    public string CurrentGhostName => currentProfile == null ? "Не определён" : currentProfile.Name;
+    public int CurrentCaseEvidenceCount => currentProfile == null ? 0 : currentProfile.Evidence.Length;
+
+    void Awake()
+    {
+        // Avoid giving the same ghost on two consecutive launches when possible.
+        int previous = PlayerPrefs.GetInt(LastCaseKey, -1);
+        int next = UnityEngine.Random.Range(0, Profiles.Length - 1);
+        if (previous >= 0 && previous < Profiles.Length && next >= previous)
+            next++;
+        currentProfile = Profiles[next];
+        PlayerPrefs.SetInt(LastCaseKey, next);
+        PlayerPrefs.Save();
+    }
+
+    public bool IsEvidenceInCurrentCase(Evidence evidence)
+    {
+        return currentProfile != null && Array.IndexOf(currentProfile.Evidence, evidence) >= 0;
+    }
+
     public bool IsMarked(Evidence e) => marked.Contains(e);
+
     public void SetMarked(Evidence e, bool value)
     {
         if (value) marked.Add(e); else marked.Remove(e);
         Changed?.Invoke();
     }
+
     public string GetMarkedSummary()
     {
         if (marked.Count==0) return "Пока нет отмеченных улик";
@@ -54,6 +81,7 @@ public class GhostEvidenceJournal : MonoBehaviour
         foreach(Evidence e in marked) names.Add(EvidenceNames[(int)e]);
         return "Отмечено улик: "+marked.Count+"\n"+string.Join("\n",names);
     }
+
     public string GetPossibleGhosts()
     {
         List<string> matches=new List<string>();
